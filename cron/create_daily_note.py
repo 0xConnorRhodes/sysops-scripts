@@ -8,14 +8,14 @@ materialized, so a missing note surfaces a sync problem instead of being
 silently papered over with a duplicate.
 
 Each note is rendered from the org template
-(configs/emacs/lisp/org/daily-note-template.org, tracked in the forge repo) by
+(lisp/org/daily-note-template.org in the emacs-config repo) by
 substituting the {{date}}, {{yesterday}} and {{tomorrow}} tokens — so every
 note carries clickable Yesterday / Tomorrow links to its neighbours.
 
 Idempotent: never overwrites an existing note, never deletes notes.
 
 Override the template / notes directory with the DAILY_NOTE_TEMPLATE and
-NOTES_DIR environment variables (defaults: forge template, ~/notes).
+NOTES_DIR environment variables (defaults: emacs-config template, ~/notes).
 """
 
 from __future__ import annotations
@@ -26,13 +26,14 @@ from datetime import date, timedelta
 from pathlib import Path
 
 # This script lives in ~/code/scripts/cron/. The org template it renders is
-# tracked in the sibling forge checkout (~/code/forge), so resolve across:
+# tracked in the sibling emacs-config checkout (~/code/emacs-config), so
+# resolve across:
 #   SCRIPT_DIR.parents[0] = ~/code/scripts
 #   SCRIPT_DIR.parents[1] = ~/code
 SCRIPT_DIR = Path(__file__).resolve().parent
 CODE_ROOT = SCRIPT_DIR.parents[1]
-FORGE_ROOT = CODE_ROOT / "forge"
-DEFAULT_TEMPLATE = FORGE_ROOT / "configs" / "emacs" / "lisp" / "org" / "daily-note-template.org"
+EMACS_CONFIG_ROOT = CODE_ROOT / "emacs-config"
+DEFAULT_TEMPLATE = EMACS_CONFIG_ROOT / "lisp" / "org" / "daily-note-template.org"
 
 
 def stamp(d: date) -> str:
